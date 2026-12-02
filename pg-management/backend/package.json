@@ -5,17 +5,20 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-      "start": "node src/server.js",
-      "dev": "nodemon src/server.js",
-      "seed:rooms": "node src/seed/seedRooms.js"
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed:rooms": "node src/seed/seedRooms.js",
+    "seed:admin": "node src/seed/seedSuperAdmin.js"
   },
   "keywords": [],
   "type": "module",
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.0"
   },
   "devDependencies": {
