@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 export const adminLoginSchema = z
@@ -9,8 +8,27 @@ export const adminLoginSchema = z
       .email("Enter a valid email address")
       .toLowerCase(),
 
+    password: z.string().min(1, "Password is required"),
+  })
+  .strict();
+
+export const createAdminSchema = z
+  .object({
+    fullName: z
+      .string()
+      .trim()
+      .min(2, "Name must contain at least 2 characters")
+      .max(100, "Name cannot exceed 100 characters"),
+
+    email: z
+      .string()
+      .trim()
+      .email("Enter a valid email address")
+      .toLowerCase(),
+
     password: z
       .string()
-      .min(1, "Password is required"),
+      .min(12, "Password must contain at least 12 characters")
+      .max(128, "Password cannot exceed 128 characters"),
   })
   .strict();
